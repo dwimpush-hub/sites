@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italy Round Trip</title>
+<meta name="claude:search" content="A one-page trip plan for nine days in Italy around a Rome conference in February 2027, timed for the last weekend of the Venice Carnival: a schematic route map of the Saturnia hot springs, Pisa, Florence, Verona, Venice and Rome, a where-you-sleep hotel strip, a day-by-day timeline with trains, taxis, offbeat stops and Carnival events, a travel-time table, an itemised euro cost sheet and a booking checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--paper:#ffffff;--ink:#172033;--muted:#5b667a;--line:#d3d9e3;
+  --sea:#1f5fa6;--sea-soft:#dce8f7;--land:#dfe5de;--coast:#aeb9ad;
+  --marble:#c8553d;--gold:#b8860b;--gold-soft:#f6ecd2;--spa:#2f8a7a;--spa-soft:#d9efea;
+  --display:"Bricolage Grotesque","Avenir Next","Helvetica Neue",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121722;--paper:#1a2130;--ink:#e8edf5;--muted:#9aa6ba;--line:#2c3547;
+    --sea:#6ea8ef;--sea-soft:#1f3350;--land:#243040;--coast:#3b4a5e;--marble:#e07a62;--gold:#e2b84d;--gold-soft:#3a3220;--spa:#5fc4b1;--spa-soft:#1d3a36;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121722;--paper:#1a2130;--ink:#e8edf5;--muted:#9aa6ba;--line:#2c3547;
+  --sea:#6ea8ef;--sea-soft:#1f3350;--land:#243040;--coast:#3b4a5e;--marble:#e07a62;--gold:#e2b84d;--gold-soft:#3a3220;--spa:#5fc4b1;--spa-soft:#1d3a36;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700}
+h2{font-size:24px;font-weight:700;margin-bottom:12px}
+p{margin:0}
+.lede{color:var(--muted);max-width:66ch;margin-top:10px}
+.lede strong{color:var(--ink)}
+header{display:grid;gap:18px;margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .l{color:var(--muted);font-size:13px;margin-top:4px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted)}
+.rule b{color:var(--ink)}
+section{margin-top:36px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.map{width:100%;height:auto;display:block}
+.map .land{fill:var(--land);stroke:var(--coast);stroke-width:1}
+.map .rail{fill:none;stroke:var(--sea);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.map .rail.ghost{stroke:var(--coast);stroke-dasharray:3 6;stroke-width:2}
+.map .rail.cab{stroke:var(--spa);stroke-dasharray:2 5;stroke-width:2.5}
+.map .city{fill:var(--paper);stroke:var(--sea);stroke-width:3}
+.map .city.hub{fill:var(--marble);stroke:var(--marble)}
+.map .city.fest{fill:var(--gold);stroke:var(--gold)}
+.map .city.spa{fill:var(--spa);stroke:var(--spa)}
+.map .stn{fill:var(--paper);stroke:var(--sea);stroke-width:2}
+.map .lbl{font-family:var(--display);font-weight:700;font-size:15px;fill:var(--ink)}
+.map .sub{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.map .leg{font-family:var(--body);font-size:11px;fill:var(--sea);font-weight:600}
+.map .step{font-family:var(--display);font-size:11px;font-weight:700;fill:var(--paper)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--sea);vertical-align:middle;margin-right:6px;border-radius:2px}
+.legend span.t::before{background:var(--spa)}
+.legend span.s::before{background:var(--spa);height:10px;width:10px;border-radius:50%}
+.legend span.h::before{background:var(--marble);height:10px;width:10px;border-radius:50%}
+.legend span.f::before{background:var(--gold);height:10px;width:10px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
+tr.sub td{color:var(--muted)}
+.tbl{overflow-x:auto}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.bed{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.bed.fest{border-left-color:var(--gold)}
+.bed.conf{border-left-color:var(--marble)}
+.bed.spa{border-left-color:var(--spa)}
+.bed .nights{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bed .city{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.1}
+.bed .area{font-weight:600}
+.bed .why{color:var(--muted);font-size:14px}
+.bed .price{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+.bed .mar{font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
+.bed .mar b{font-family:var(--display)}
+.bed .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);justify-self:start}
+.days{display:grid;gap:14px}
+.day{display:grid;grid-template-columns:130px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:600px){.day{grid-template-columns:1fr}}
+.day .when{background:var(--sea-soft);padding:16px;display:flex;flex-direction:column;gap:2px}
+.day.conf .when{background:color-mix(in srgb,var(--marble) 18%,var(--paper))}
+.day.fest .when{background:var(--gold-soft)}
+.day.spa .when{background:var(--spa-soft)}
+.when .d{font-family:var(--display);font-weight:700;font-size:20px;line-height:1}
+.when .dt{color:var(--muted);font-size:13px}
+.when .c{font-size:14px;margin-top:6px}
+.when .h{font-family:var(--display);font-size:13px;font-weight:700;margin-top:auto;padding-top:10px;color:var(--sea)}
+.day.conf .when .h{color:var(--marble)}
+.day.fest .when .h{color:var(--gold)}
+.day.spa .when .h{color:var(--spa)}
+.when .bedline{font-size:13px;font-weight:600;padding-top:6px;border-top:1px dashed var(--line);margin-top:8px}
+.body{padding:16px 18px;display:grid;gap:10px}
+.leg-row{position:relative;padding-left:84px;font-size:14px;line-height:1.6}
+.leg-row .t{position:absolute;left:0;top:0;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sea)}
+.leg-row .train,.leg-row .ev,.leg-row .ob,.leg-row .taxi{display:inline-block;margin-right:6px;line-height:1.4;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.leg-row .train{background:var(--sea-soft)}
+.leg-row .ev{background:var(--gold-soft)}
+.leg-row .ob{background:color-mix(in srgb,var(--marble) 16%,var(--paper))}
+.leg-row .taxi{background:var(--spa-soft)}
+ul{margin:0;padding-left:18px}
+li{margin:2px 0}
+.sights{columns:2;column-gap:24px;font-size:15px}
+@media (max-width:600px){.sights{columns:1}}
+.cost{font-size:13px;color:var(--muted)}
+.cost b{color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.pill.warn{background:color-mix(in srgb,var(--marble) 18%,var(--paper));color:var(--marble)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.check{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.check b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.check .w{color:var(--muted)}
+.foot{color:var(--muted);font-size:13px;margin-top:40px;max-width:70ch}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Italy Round Trip</h1>
+    <p class="lede">Thursday February 4th to Friday the 12th 2027, in and out of Rome Fiumicino. <strong>The conference is at the Rome Marriott Park Hotel, assumed to run Tuesday the 9th at 9am to Thursday the 11th at 1pm.</strong> Six stops: the Saturnia hot springs on landing day, a look at the Pisa tower, a five-hour Florence stop, a night in Verona, Venice for the last weekend of Carnival and a slow Monday morning, then Rome for Monday evening, the conference evenings and Thursday afternoon. The offbeat stops you picked are marked in each day. Costs are per person in euros.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="n">71 h</div><div class="l">awake hours in the six places</div></div>
+    <div class="tile"><div class="n">11 h 50</div><div class="l">on trains, plus about 2 h in the two Saturnia taxis</div></div>
+    <div class="tile"><div class="n">4</div><div class="l">hotels: Saturnia, Verona, Venice, Rome</div></div>
+    <div class="tile"><div class="n">€1,320 to 2,070</div><div class="l">trains, taxis, sights, 3 paid nights, food. Terme di Saturnia is extra and not yet priced; the Rome hotel is paid by work</div></div>
+  </div>
+  <div class="rule"><b>How you move:</b> trains between every city. Taxis only where they save you carrying bags (station to hotel) and for Saturnia, which has no station. Boats in Venice. <b>No day starts before 8am.</b> <b>Bags never go into a museum:</b> they are at a hotel or, in Florence, at the station deposit.</div>
+</header>
+
+<section>
+  <h2>Where you sleep</h2>
+  <div class="beds">
+    <div class="bed spa">
+      <div class="nights">Thu 4 Feb · 1 night</div>
+      <div class="city">Saturnia</div>
+      <div class="area"><a href="https://www.termedisaturnia.it/en/resort/">Terme di Saturnia Natural Destination</a></div>
+      <div class="why">The five-star spa resort built around the source itself. Guests get the hot spring pool, thermal pools and whirlpools, and the Roman Bath with sauna and Turkish bath, 07:30 to 19:45. The free Cascate del Mulino are a 15 to 20 minute walk. Ask the resort to book both taxis: the Thursday pickup at Orbetello station and the Friday ride to Grosseto station.</div>
+      <div class="price">Five-star rate, not yet checked</div>
+      <div class="mar"><b>Marriott:</b> none here. This is a Leading Hotels of the World property, chosen over the Marriott resort an hour away at Porto Ercole.</div>
+    </div>
+    <div class="bed">
+      <div class="nights">Fri 5 Feb · 1 night</div>
+      <div class="city">Verona</div>
+      <div class="area">Città Antica, inside the river bend</div>
+      <div class="why">You arrive about 20:00, so stay where dinner, the lit Arena and Piazza delle Erbe are a five-minute walk. Taxi from Porta Nuova station, about €10.</div>
+      <div class="price">€100 to 170</div>
+      <div class="mar"><b>Marriott:</b> <a href="https://www.marriott.com/VRNOX">Moxy Verona</a>, beside Porta Nuova station. It suits this stop: bags are two minutes from the platform on arrival and for the 09:05 train, no taxi needed, and the Arena is a 15 to 20 minute walk.</div>
+    </div>
+    <div class="bed fest">
+      <div class="nights">Sat 6 and Sun 7 Feb · 2 nights</div>
+      <div class="city">Venice</div>
+      <div class="area">Castello, 10 minutes from San Marco</div>
+      <div class="why">Close to the square, San Zaccaria and Libreria Acqua Alta, far enough to sleep. Water taxi from the station to the door, or vaporetto to San Zaccaria.</div>
+      <div class="price">€250 to 450 a night</div>
+      <div class="mar"><b>Marriott:</b> <a href="https://www.marriott.com/en-us/hotels/vcexr-the-st-regis-venice/photos">The St. Regis Venice</a> and <a href="https://www.marriott.com/VCEGL">The Gritti Palace</a> are on the Grand Canal a few minutes from San Marco, at top-of-market Carnival rates. <a href="https://www.marriott.com/en-us/hotels/vceac-ac-hotel-venezia/reviews/">AC Hotel Venezia</a> is near the station: easiest for bags, about half an hour from the square. The JW Marriott island resort normally shuts for winter. <a href="https://www.marriott.com/en-us/destinations/italy/venice.mi">All Venice properties</a>.</div>
+      <span class="tag">Carnival weekend: book this first</span>
+    </div>
+    <div class="bed conf">
+      <div class="nights">Mon 8 to Thu 11 Feb · 4 nights</div>
+      <div class="city">Rome</div>
+      <div class="area"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rome+Marriott+Park+Hotel">Rome Marriott Park Hotel</a></div>
+      <div class="why">The conference hotel, in Magliana Vecchia about 12 km southwest of the centre and a 12 to 18 minute drive from Fiumicino. You check in Monday night. Every evening in town starts with a taxi, the hotel's city shuttle, or the FL1 train from Muratella station.</div>
+      <div class="price">Free: paid by work</div>
+      <div class="mar"><b>Marriott:</b> yes, this one. The hotel's shuttle into town must be reserved ahead; Muratella station is a short hotel shuttle or taxi ride, not a pleasant walk.</div>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="card">
+    <h2>The route</h2>
+    <svg class="map" id="map" viewBox="0 0 520 620" role="img" aria-label="Schematic map of Italy with the route Fiumicino, Saturnia, Florence, Verona, Venice, Rome"></svg>
+    <div class="legend"><span>Rail</span><span class="t">Taxi</span><span class="s">Hot springs</span><span class="f">Carnival</span><span class="h">Conference</span></div>
+  </div>
+  <div class="card">
+    <h2>Legs</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Leg</th><th>How</th><th class="num">Time</th><th class="num">Fare</th></tr></thead>
+      <tbody>
+        <tr><td>Fiumicino to Orbetello</td><td>Airport train to Roma Trastevere, then the coast-line Regionale</td><td class="num">2 h 30</td><td class="num">€20 to 26</td></tr>
+        <tr class="sub"><td>Orbetello to Saturnia</td><td>Pre-booked taxi, about 55 km</td><td class="num">1 h 00</td><td class="num">€90 to 120 a car</td></tr>
+        <tr class="sub"><td>Saturnia to Grosseto</td><td>Pre-booked taxi, about 57 km</td><td class="num">1 h 00</td><td class="num">€90 to 120 a car</td></tr>
+        <tr><td>Grosseto to Pisa</td><td>Regionale, direct</td><td class="num">1 h 45</td><td class="num">€11 to 17</td></tr>
+        <tr class="sub"><td>Pisa station to the tower and back</td><td>Taxi, ten minutes each way</td><td class="num">0 h 20</td><td class="num">€20 to 24 a car</td></tr>
+        <tr><td>Pisa to Florence</td><td>Regionale Veloce</td><td class="num">1 h 10</td><td class="num">€9</td></tr>
+        <tr><td>Florence to Verona</td><td>Frecciarossa</td><td class="num">1 h 30</td><td class="num">€20 to 40</td></tr>
+        <tr><td>Verona to Venice</td><td>Regionale Veloce</td><td class="num">1 h 10</td><td class="num">€10</td></tr>
+        <tr><td>Venice to Rome</td><td>Frecciarossa, direct</td><td class="num">3 h 45</td><td class="num">€40 to 75</td></tr>
+        <tr class="sub"><td>Marriott Park to Fiumicino</td><td>Taxi or the hotel's paid shuttle</td><td class="num">0 h 15</td><td class="num">not priced</td></tr>
+        <tr class="total"><td colspan="2">All rail</td><td class="num">11 h 50</td><td class="num">€110 to 177</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cost" style="margin-top:10px">Regionale fares are fixed and never sell out; buy them in the Trenitalia app the week before. Frecciarossa fares rise toward the date: the low end is an advance fare. Book the Monday Venice to Rome train early for the cheap fare. The taxi fares are estimates: get a fixed quote through the Saturnia hotel.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Day by day</h2>
+  <div class="days">
+
+    <div class="day spa">
+      <div class="when"><div class="d">Thu</div><div class="dt">4 Feb</div><div class="c">Arrive, Saturnia</div><div class="h">8 h at the springs</div><div class="bedline">Sleep: Saturnia</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:30</span>Land at Fiumicino. Through passport control by about 09:30.</div>
+        <div class="leg-row"><span class="t">10:30</span><span class="train">Regionale</span>Airport train to Roma Trastevere, about 30 minutes, then the direct coast-line train to Orbetello-Monte Argentario, about 1 h 40. In Orbetello around 13:00. Buy lunch at Trastevere station for the train.</div>
+        <div class="leg-row"><span class="t">13:10</span><span class="taxi">Taxi</span>Pre-booked car from Orbetello station to Terme di Saturnia, about an hour through the Maremma hills. Bags to the room.</div>
+        <div class="leg-row"><span class="t">14:30</span><span class="ob">Your pick</span>Into the resort's source pool, the crater the hotel is built around, then the Roman Bath with its sauna and Turkish bath. All included for guests, open to 19:45.</div>
+        <div class="leg-row"><span class="t">16:15</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Cascate+del+Mulino+Saturnia&amp;query_place_id=ChIJw5Ycs2YDKRMRXyllfe2j_C8">Cascate del Mulino</a>: free terraced pools of 37.5°C sulphur water below an old mill, open around the clock. A 15 to 20 minute walk from the resort. Go while it is light and stay for sunset, about 17:30; ask the resort for a lift back after dark.</div>
+        <div class="sights"><ul>
+          <li>Bring a swimsuit, water shoes, a towel or robe for the walk back: February air is 5 to 12°C</li>
+          <li>Take off silver jewellery; the sulphur blackens it</li>
+          <li>The bar by the pools has lockers, about €5, and pay showers; winter hours are short</li>
+          <li>Dinner at the hotel or in Saturnia village: acquacotta, pici, wild boar</li>
+        </ul></div>
+        <p class="cost"><b>Why first:</b> after an overnight flight, a day in hot water costs you nothing you would have used well. It also sits between Rome and Florence, so the detour is a few hours, not a day. <b>One catch:</b> the resort's pools shut at 19:45 on a Thursday and reopen at 07:30, so with an 08:00 taxi a morning soak only happens if someone volunteers to be in the water at 07:30.</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="when"><div class="d">Fri</div><div class="dt">5 Feb</div><div class="c">Pisa tower, Florence, Verona night</div><div class="h">1 h in Pisa, 5 h in Florence, 3 h in Verona</div><div class="bedline">Sleep: Verona</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:00</span><span class="taxi">Taxi</span>Saturnia to Grosseto station, about an hour. Breakfast at the resort first.</div>
+        <div class="leg-row"><span class="t">09:30</span><span class="train">Regionale</span>Grosseto to Pisa Centrale, direct, about 1 h 45, arriving about 11:15. Trains run roughly hourly: take the first direct one after 09:15 in the February timetable.</div>
+        <div class="leg-row"><span class="t">11:25</span><span class="taxi">Taxi</span>Ten minutes to the Piazza dei Miracoli, bags with you. Half an hour on the lawn for the <a href="https://www.google.com/maps/search/?api=1&amp;query=Torre+di+Pisa">Leaning Tower</a>, the cathedral and the baptistery from outside. No climb: that needs a timed ticket and a bag check. Taxi back by 12:15.</div>
+        <div class="leg-row"><span class="t">12:27</span><span class="train">Regionale Veloce</span>Pisa Centrale to Firenze Santa Maria Novella, about 1 h 10, arriving about 13:35. Lunch is a sandwich from the station bar, eaten on the train. Miss it and there is another within the half hour.</div>
+        <div class="leg-row"><span class="t">13:45</span>Bags into the station deposit beside platform 16, €6 for the first five hours. You walk Florence with nothing to carry.</div>
+        <div class="leg-row"><span class="t">13:55</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Officina+Profumo-Farmaceutica+di+Santa+Maria+Novella&amp;query_place_id=ChIJFzokr49WKhMRevvA9krcHHs">Santa Maria Novella pharmacy</a>, five minutes from the station: a frescoed monastic apothecary, free to walk through.</div>
+        
+        <div class="leg-row"><span class="t">14:30</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Cappelle+Medicee+Firenze&amp;query_place_id=ChIJj_nVhwJUKhMRcHH43IISjnI">Medici Chapels</a> and <a href="https://bargellomusei.it/en/tickets/stanza-segreta-di-michelangelo/">Michelangelo's secret room</a>, five minutes from the pharmacy. €32 for both. The room is a 15-minute visit for four people at a fixed time: book a slot between 14:30 and 16:00 and slide the afternoon around it.</div>
+        <div class="leg-row"><span class="t">15:30</span>Past the Duomo and the baptistery doors to Piazza della Signoria and the Loggia dei Lanzi, all free from outside.</div>
+        <div class="leg-row"><span class="t">if time</span><span class="ob">Your pick</span><a href="https://museogalileo.it/en/visit/hours-prices.html">Museo Galileo</a>, beside the Uffizi, €13 to 14: his telescopes and his middle finger in a glass egg. It only fits if your secret room slot is at 14:30 sharp; otherwise skip it. Ticket desk shuts 17:30.</div>
+        <div class="leg-row"><span class="t">16:15</span>Ponte Vecchio, then across to the Oltrarno.</div>
+        <div class="leg-row"><span class="t">16:40</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Babae+Firenze&amp;query_place_id=ChIJaVnxcC5XKhMR1rIioepurcc">Babae wine window</a> on Via Santo Spirito: ring the bell, a glass comes through the hatch.</div>
+        <div class="leg-row"><span class="t">17:20</span>Sunset over the Arno from Ponte Santa Trinita on the walk back. Collect bags by 18:05.</div>
+        <div class="leg-row"><span class="t">18:36</span><span class="train">Frecciarossa</span>Florence to Verona Porta Nuova, direct, arriving about 20:10. <span class="taxi">Taxi</span> to the hotel.</div>
+        <div class="leg-row"><span class="t">20:45</span><span class="ob">Your picks</span>Dinner on Via Sottoriva, then the night loop: the lit Arena, Piazza delle Erbe, the whale rib hanging in the <a href="https://www.google.com/maps/search/?api=1&amp;query=Arco+della+Costa+Verona&amp;query_place_id=ChIJY_f0XQBff0cROw53xKNaW1k">Arco della Costa</a>, and the <a href="https://www.google.com/maps/search/?api=1&amp;query=Arche+Scaligere+Verona&amp;query_place_id=ChIJYfnYmUlff0cRne2YIzLYo2I">Scaliger Tombs</a> through their iron grille.</div>
+        <p class="cost"><span class="pill warn">Trade-off</span> Five hours means no Uffizi, no David, no bell tower climb, and probably no Museo Galileo. That is what the Pisa stop and the 8am start cost. Florence deserves a return trip either way.</p>
+      </div>
+    </div>
+
+    <div class="day fest">
+      <div class="when"><div class="d">Sat</div><div class="dt">6 Feb</div><div class="c">Verona breakfast, Venice Carnival</div><div class="h">1 h in Verona, 14 h in Venice</div><div class="bedline">Sleep: Venice</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:00</span>Coffee in Piazza delle Erbe while the market sets up; the whale rib and the tombs again in daylight, Ponte Pietra if you are quick.</div>
+        <div class="leg-row"><span class="t">09:05</span><span class="train">Regionale Veloce</span>Verona to Venezia Santa Lucia, arrive 10:15. Water taxi to the hotel door, or vaporetto to San Zaccaria. Bags to the hotel.</div>
+        <div class="leg-row"><span class="t">11:30</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Palazzo+Ducale+Venezia">Doge's Palace</a>, €30, booked slot, 90 minutes.</div>
+        <div class="leg-row"><span class="t">15:00</span><span class="ev">Carnival</span>Best Mask Contest, preliminary round, on the stage in Piazza San Marco. Free, standing. Be in the square by 14:00 on the last Saturday: it is gated when full.</div>
+        <div class="leg-row"><span class="t">16:15</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Basilica+di+San+Marco+Venezia">St Mark's Basilica</a>, booked slot, €3, €10 more for the Pala d'Oro and terrace. Last admission 16:45. It has to be today: on Sunday the Basilica is closed to visitors until 14:00.</div>
+        <div class="leg-row"><span class="t">17:00</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+di+San+Zaccaria+Venezia&amp;query_place_id=ChIJ8--p5SeufkcRmud7jzpkeQ8">San Zaccaria</a>, three minutes east: the flooded crypt where early doges are buried, a euro or two. The church shuts from noon to 16:00 and closes at 18:00.</div>
+        <div class="leg-row"><span class="t">17:30</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Libreria+Acqua+Alta+Venezia&amp;query_place_id=ChIJhfS6ltixfkcRhLlpd5wP-oo">Libreria Acqua Alta</a>, books in gondolas and bathtubs, open to 19:00.</div>
+        <div class="leg-row"><span class="t">evening</span><span class="ev">Carnival</span>Cicchetti in Cannaregio, the Arsenale Water Show, then San Marco after 23:00 when the costumes outnumber the crowds.</div>
+        <div class="leg-row"><span class="t">or</span><span class="ob">Your pick</span><span class="ev">Carnival</span>The island afternoon instead of the contest: Basilica at 13:10, Acqua Alta at 14:00, boat from Fondamente Nove one stop to the <a href="https://www.google.com/maps/search/?api=1&amp;query=Cimitero+di+San+Michele+Venezia&amp;query_place_id=ChIJI-yLUMexfkcRnbup5tlG6sI">San Michele cemetery island</a> (closes 16:30), then line 12 on to Burano's own Carnival, which runs to 21:00. San Zaccaria drops out of this version.</div>
+        <p class="cost"><b>Transport:</b> 72-hour vaporetto pass €45, which lasts through Monday morning. <b>Access fee:</b> not charged in February. <b>Masks:</b> a hand-painted half mask from a bottega is €25 to 60; the cheap ones are imports.</p>
+      </div>
+    </div>
+
+    <div class="day fest">
+      <div class="when"><div class="d">Sun</div><div class="dt">7 Feb</div><div class="c">Venice, Carnival finale</div><div class="h">16 h in Venice</div><div class="bedline">Sleep: Venice</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:00</span>The waterfront by the Doge's Palace: the serious costumes pose here in the morning light, before the crowds.</div>
+        <div class="leg-row"><span class="t">09:45</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Scala+Contarini+del+Bovolo+Venezia">Scala Contarini del Bovolo</a>, the spiral staircase hidden in a courtyard ten minutes from San Marco, about €9. It opens at 09:30 or 10:00 depending on the season.</div>
+        <div class="leg-row"><span class="t">10:30</span><span class="ob">Your picks</span>Over the Accademia bridge into Dorsoduro: <a href="https://www.google.com/maps/search/?api=1&amp;query=Ponte+dei+Pugni+Venezia&amp;query_place_id=ChIJT65lxM6xfkcRp7w0IzsWwno">Ponte dei Pugni</a>, where rival clans fought with fists and the footprints mark the start positions, then the <a href="https://www.google.com/maps/search/?api=1&amp;query=Squero+di+San+Trovaso+Venezia&amp;query_place_id=ChIJCc5DyM2xfkcRqJBesa_ACjs">Squero di San Trovaso</a> gondola yard seen from across the canal, the Zattere and the Salute.</div>
+        <div class="leg-row"><span class="t">afternoon</span><span class="ev">Carnival</span>Best Mask Contest grand final, Piazza San Marco. Time to be announced; be in the square by 13:30. There is no train to catch now, so stay to the end.</div>
+        <div class="leg-row"><span class="t">evening</span><span class="ev">Carnival</span>The last Sunday night: dinner in Castello and the Arsenale Water Show if you skipped it on Saturday.</div>
+        <div class="leg-row"><span class="t">late</span>Through San Marco one last time after 23:00.</div>
+      </div>
+    </div>
+
+    <div class="day conf">
+      <div class="when"><div class="d">Mon</div><div class="dt">8 Feb</div><div class="c">Venice morning, Rome evening</div><div class="h">3 h in Venice, 7½ h in Rome</div><div class="bedline">Sleep: Rome</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:30</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Cimitero+di+San+Michele+Venezia&amp;query_place_id=ChIJI-yLUMexfkcRnbup5tlG6sI">San Michele</a>, the walled cemetery island, one vaporetto stop from Fondamente Nove and open from 07:30. Stravinsky and Ezra Pound are buried here. Back in Castello by 10:15.</div>
+        <div class="leg-row"><span class="t">10:30</span>Last coffee, collect bags from the hotel, water taxi or vaporetto to Santa Lucia.</div>
+        <div class="leg-row"><span class="t">11:25</span><span class="train">Frecciarossa</span>Venice to Rome Termini, direct, about 3 h 50, arriving about 15:15. Pick whichever late-morning departure the February timetable offers.</div>
+        <div class="leg-row"><span class="t">15:30</span>Bags into the left-luggage office at Termini so nothing comes into a museum. Note its closing time.</div>
+        <div class="leg-row"><span class="t">Rome</span><span class="taxi">Getting in</span>The hotel is about 20 minutes' drive from the Pantheon and the Colosseum off-peak, longer at rush hour. Three ways in: taxi, the hotel's city shuttle (reserve it ahead), or a hotel shuttle to Muratella station for the FL1 train to Trastevere and Ostiense. Taxi back at night.</div>
+        <div class="leg-row"><span class="t">16:00</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Museo+e+Cripta+dei+Cappuccini+Roma&amp;query_place_id=ChIJb0X5yqthLxMRDQq8tS8qmtM">Capuchin Crypt</a>, two Metro A stops from Termini at Barberini: chapels decorated with the bones of about 3,700 friars. It shuts at 17:30, so be inside by 16:30. About €10.</div>
+        <div class="leg-row"><span class="t">17:15</span><span class="ob">Your picks</span>Downhill on foot past Trevi and the Pantheon. <a href="https://www.google.com/maps/search/?api=1&amp;query=Galleria+Spada+Roma&amp;query_place_id=ChIJ_-4QBEZgLxMRJTdhvXwscbM">Galleria Spada</a> is the one deadline, be at its door by 18:45 because it closes 19:30, €6: Borromini's corridor that looks four times its real length. The rest of the walk, in whatever order gets you there: <a href="https://www.google.com/maps/search/?api=1&amp;query=Largo+di+Torre+Argentina+Roma">Largo di Torre Argentina</a> where Caesar was killed, <a href="https://www.google.com/maps/search/?api=1&amp;query=Statua+di+Pasquino+Roma&amp;query_place_id=ChIJBbjNCtBhLxMRTIMoicGKu5A">Pasquino</a> the talking statue, Piazza Navona, the Pantheon, <a href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+di+Sant+Ignazio+di+Loyola+Roma&amp;query_place_id=ChIJzeDkbVJgLxMRf9wy9vdWbgw">Sant'Ignazio</a> and its painted fake dome, Trevi.</div>
+        <div class="leg-row"><span class="t">20:00</span>Dinner in the Jewish Ghetto. <span class="taxi">Taxi</span> back by way of Termini for the bags, then to the Rome Marriott Park Hotel, about 30 minutes.</div>
+      </div>
+    </div>
+
+    <div class="day conf">
+      <div class="when"><div class="d">Tue to Wed</div><div class="dt">9 to 10 Feb</div><div class="c">Conference from 9am Tuesday</div><div class="h">2 evenings</div><div class="bedline">Sleep: Rome</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">Tue</span><span class="ob">Your pick</span>St Peter's Basilica only if you can reach the door by 18:15, since it shuts at 19:00; otherwise the square and colonnade lit at night. Then a taxi to <a href="https://www.google.com/maps/search/?api=1&amp;query=Quartiere+Copped%C3%A8+Roma&amp;query_place_id=ChIJ-a5mDJJhLxMRucanJ-QFxeM">Quartiere Coppedè</a>: the fairy-tale Art Nouveau block around the frog fountain, lit at night. Dinner nearby.</div>
+        <div class="leg-row"><span class="t">Wed</span><span class="ob">Your picks</span>The easy one from this hotel. FL1 train from Muratella to Roma Ostiense, about 20 minutes, and step out to the <a href="https://www.google.com/maps/search/?api=1&amp;query=Piramide+di+Caio+Cestio+Roma&amp;query_place_id=ChIJfeOXqi1gLxMR9pvLiJ8yKSc">Pyramid of Cestius</a>, floodlit beside the station. Fifteen minutes up the Aventine to the <a href="https://www.google.com/maps/search/?api=1&amp;query=Buco+della+Serratura+Aventino+Roma&amp;query_place_id=ChIJJ4Pd3zNgLxMReH4_nkETmwU">Keyhole</a>, always open, with the dome lit at the end of the hedge. Down across the river to Trastevere for dinner.</div>
+        <p class="cost"><span class="pill warn">Trade-off</span> The <a href="https://www.google.com/maps/search/?api=1&amp;query=Museo+e+Cripta+dei+Cappuccini+Roma&amp;query_place_id=ChIJb0X5yqthLxMRDQq8tS8qmtM">Capuchin Crypt</a> is now done on Monday. The Vatican Museums need three daytime hours and still only fit if you skip a session.</p>
+      </div>
+    </div>
+
+    <div class="day conf">
+      <div class="when"><div class="d">Thu</div><div class="dt">11 Feb</div><div class="c">Conference ends 13:00</div><div class="h">7 h in Rome</div><div class="bedline">Sleep: Rome</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">14:30</span><span class="taxi">Taxi</span>Straight from the last session, 25 to 30 minutes. <a href="https://www.google.com/maps/search/?api=1&amp;query=Colosseo+Roma">Colosseum, Forum and Palatine</a> on a timed ticket, €18. Winter closing is 16:30. Tickets release 30 days ahead: 12 January.</div>
+        <div class="leg-row"><span class="t">16:40</span><span class="ob">Your pick</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Basilica+di+San+Clemente+Roma&amp;query_place_id=ChIJ6V1-TbhhLxMRUbEhbeY44Zc">Basilica of San Clemente</a>, five minutes' walk, open to 18:00, about €12 for the lower levels: down through a 12th-century church and a 4th-century one to a Roman street and a temple of Mithras.</div>
+        <div class="leg-row"><span class="t">18:15</span>Capitoline terraces for the Forum lit from above, then farewell dinner in Monti or the Jewish Ghetto.</div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="when"><div class="d">Fri</div><div class="dt">12 Feb</div><div class="c">Fly out 11:00</div><div class="h">travel only</div></div>
+      <div class="body">
+        <div class="leg-row"><span class="t">08:15</span><span class="taxi">Taxi</span>Hotel to Fiumicino, 12 to 18 minutes, or the hotel's paid airport shuttle on request. At the terminal by 08:40.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="two">
+  <div class="card">
+    <h2>Cost sheet</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Item</th><th class="num">Low</th><th class="num">High</th></tr></thead>
+      <tbody>
+        <tr><td>All rail</td><td class="num">110</td><td class="num">177</td></tr>
+        <tr><td>Taxis, your half</td><td class="num">130</td><td class="num">177</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Saturnia: two rides at €90 to 120 a car, split two ways</td><td class="num">90</td><td class="num">120</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Pisa station to the tower and back</td><td class="num">10</td><td class="num">12</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Station to hotel in Verona, Termini to the Marriott Park</td><td class="num">30</td><td class="num">45</td></tr>
+        <tr><td>Sights and local transport, as listed</td><td class="num">182</td><td class="num">195</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Saturnia: springs free, locker</td><td class="num">5</td><td class="num">5</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Florence: secret room and chapels, bag deposit</td><td class="num">38</td><td class="num">38</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Venice: Doge's Palace, Basilica, 72-hour vaporetto pass, crypt, Bovolo</td><td class="num">88</td><td class="num">101</td></tr>
+        <tr class="sub"><td style="padding-left:20px">Rome: Colosseum, Spada, San Clemente, Capuchin Crypt, Pantheon</td><td class="num">51</td><td class="num">51</td></tr>
+        <tr><td>Hotels: Verona one night, Venice two. Terme di Saturnia not priced; Rome paid by work</td><td class="num">600</td><td class="num">1,070</td></tr>
+        <tr><td>Food and coffee, 5 days</td><td class="num">300</td><td class="num">450</td></tr>
+        <tr class="total"><td>Before the conference</td><td class="num">1,320</td><td class="num">2,070</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cost" style="margin-top:10px">Excludes flights, the Terme di Saturnia night, the conference hotel from Monday, Rome evening taxis, conference-week meals, a Venice water taxi (€70 to 90 a boat) and any Carnival ball. Travelling alone, the Saturnia taxis double. The second Venice night is the big addition, about €250 to 450.</p>
+  </div>
+  <div class="card">
+    <h2>Where the hours go</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Place</th><th>When</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td>Saturnia</td><td>Thu 14:15 to bedtime</td><td class="num">8</td></tr>
+        <tr><td>Pisa</td><td>Fri 11:15 to 12:27</td><td class="num">1</td></tr>
+        <tr><td>Florence</td><td>Fri 13:35 to 18:36</td><td class="num">5</td></tr>
+        <tr><td>Verona</td><td>Fri 20:10 to 23:00, Sat 08:00 to 09:00</td><td class="num">4</td></tr>
+        <tr><td>Venice</td><td>Sat 10:15 to Mon 11:00, Carnival finale</td><td class="num">33</td></tr>
+        <tr><td>Rome</td><td>Mon from 15:15, two conference evenings, Thu afternoon</td><td class="num">20</td></tr>
+        <tr class="total"><td colspan="2">In places</td><td class="num">71</td></tr>
+        <tr class="total"><td colspan="2">On trains and in the two long taxis</td><td class="num">13.8</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cost" style="margin-top:10px">Ratio of place time to travel time: <b>5 to 1</b>. That is the price of the springs: about six more hours in transit, the Florence overnight, and Giardino Giusti and the Arena interior in Verona, which open after your train leaves.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Carnival 2027, the dates that matter</h2>
+  <div class="checks">
+    <div class="check"><b>Sun 24 Jan</b>Opening water parade, Festa Veneziana on the Grand Canal. <span class="w">Before your trip.</span></div>
+    <div class="check"><b>Sat 30 Jan</b>Festa delle Marie parade to San Marco; Best Mask Contest preliminaries begin, daily at 15:00. <span class="w">Before your trip.</span></div>
+    <div class="check"><b>Fri 5 Feb</b>Glass Slippers Ball, Murano, ticketed. Arsenale Water Show evenings begin. <span class="w">You are in Florence and Verona.</span></div>
+    <div class="check"><b>Sat 6 Feb</b>Best Mask preliminaries 15:00 in San Marco. Burano Carnival 15:00 to 21:00. Arsenale show at night. <span class="w">Your day.</span></div>
+    <div class="check"><b>Sun 7 Feb</b>Best Mask Contest grand final, San Marco, afternoon. <span class="w">Your day, all of it.</span></div>
+    <div class="check"><b>Tue 9 Feb</b>Shrove Tuesday: Maria of the Carnival presented in San Marco, Carnival closes. <span class="w">You are in the conference.</span></div>
+  </div>
+  <p class="cost" style="margin-top:12px">Times come from the organisers' published 2027 outline and can move. Check the official program at <a href="https://www.carnevale.venezia.it/en/full-program/">carnevale.venezia.it</a> in January.</p>
+</section>
+
+<section>
+  <h2>Book in this order</h2>
+  <div class="checks">
+    <div class="check"><b>This week</b>The Venice hotel for Saturday 6 and Sunday 7 February. <span class="w">Carnival finale weekend; the good rooms near San Marco go by Christmas.</span></div>
+    <div class="check"><b>This week</b>Michelangelo's secret room for Friday 5 February, a slot between 14:30 and 16:00. <span class="w">Four people per slot and it books out a month or more ahead. Its time sets the Florence afternoon. If Friday has nothing, drop it and take an Uffizi slot.</span></div>
+    <div class="check"><b>This week</b>Venice to Rome, Monday about 11:25. Florence to Verona, Friday 18:36. <span class="w">Advance fares are cheapest now.</span></div>
+    <div class="check"><b>This month</b>Terme di Saturnia room, and through the resort both taxis: Orbetello station Thursday about 13:10, and to Grosseto station Friday 08:00. <span class="w">Rural taxis are few; do not count on finding one at the station.</span></div>
+    <div class="check"><b>This month</b>Verona hotel. Check the Rome Marriott Park booking starts Monday 8 February, and reserve its city shuttle for the evenings you want it.</div>
+    <div class="check"><b>12 January</b>Colosseum 14:30 slot for Thursday 11 February, on the official site at 09:00 Rome time. <span class="w">Set a reminder.</span></div>
+    <div class="check"><b>Mid January</b>Doge's Palace 11:30 Saturday. St Mark's Basilica 16:15 Saturday with the terrace. <span class="w">Both will sell out that Saturday.</span></div>
+    <div class="check"><b>Week before</b>Regional tickets in the Trenitalia app: Fiumicino to Orbetello, Grosseto to Pisa, Pisa to Florence, Verona to Venice. <span class="w">Pack carry-on only, plus swimsuit, water shoes, a towel and a mask. February in Venice can flood: shoes you can get wet.</span></div>
+  </div>
+</section>
+
+<p class="foot">Train times are taken from current timetables and vary with the departure you pick; confirm each one against the February 2027 timetable, the Friday Grosseto to Pisa train above all, because it sets the rest of that day. Fares are typical ranges, not quotes, and the taxi figures are estimates. Museum prices and hours are the published or recently reported ones and change each January. Carnival event times are from the organisers' 2027 outline and are not final. If the conference is not in Rome, the loop reorders around that city.</p>
+
+</div>
+
+<script>
+(function(){
+  var W=520,H=620,lon0=6.3,lon1=18.7,lat0=36.5,lat1=47.3;
+  function P(lon,lat){return [((lon-lon0)/(lon1-lon0))*W, ((lat1-lat)/(lat1-lat0))*H];}
+  var mainland=[[6.7,45.9],[7.0,45.1],[7.5,44.1],[7.5,43.8],[8.9,44.4],[9.8,44.1],[10.3,43.6],[10.5,42.9],[11.1,42.4],[11.7,42.1],[12.2,41.8],[12.6,41.4],[13.0,41.2],[13.7,41.2],[14.1,40.8],[14.4,40.6],[15.0,40.3],[15.6,40.0],[16.1,39.3],[16.0,38.5],[15.6,38.0],[16.1,37.9],[16.6,38.5],[17.1,38.9],[17.2,39.4],[16.5,39.6],[16.6,40.0],[17.0,40.5],[17.9,40.2],[18.5,39.8],[18.5,40.4],[18.0,40.8],[17.2,41.0],[16.2,41.4],[15.9,41.7],[16.1,41.9],[15.6,42.0],[14.7,42.1],[14.2,42.5],[13.6,43.3],[12.6,44.0],[12.3,44.6],[12.5,45.4],[13.1,45.7],[13.7,45.6],[13.6,46.5],[12.5,47.0],[11.0,46.9],[10.1,46.5],[9.0,46.0],[8.4,46.4],[7.6,45.9]];
+  var sicily=[[12.4,37.8],[13.5,38.1],[14.5,38.0],[15.6,38.3],[15.1,37.5],[15.1,36.7],[14.4,36.8],[12.7,37.6]];
+  var sardinia=[[8.2,40.9],[8.4,41.2],[9.6,41.1],[9.7,40.2],[9.5,39.2],[8.7,38.9],[8.4,39.9]];
+  var pts={
+    FCO:{ll:[12.24,41.80],name:"Fiumicino",sub:"in Thu 08:30, out Fri 11:00",dx:-10,dy:30,anchor:"end"},
+    Orbetello:{ll:[11.22,42.44],stn:true},
+    Grosseto:{ll:[11.11,42.76],stn:true},
+    Pisa:{ll:[10.40,43.72],name:"Pisa",sub:"Fri, the tower",dx:-12,dy:-4,anchor:"end"},
+    Saturnia:{ll:[11.62,42.65],name:"Saturnia",sub:"Thu, hot springs, sleep",dx:14,dy:2,spa:true,step:"1"},
+    Florence:{ll:[11.25,43.77],name:"Florence",sub:"Fri, five-hour stop",dx:14,dy:2,step:"2"},
+    Verona:{ll:[10.99,45.44],name:"Verona",sub:"Fri night, sleep",dx:-14,dy:-8,anchor:"end",step:"3"},
+    Venice:{ll:[12.33,45.44],name:"Venice",sub:"Sat to Mon, Carnival",dx:14,dy:-8,fest:true,step:"4"},
+    Rome:{ll:[12.50,41.90],name:"Rome",sub:"from Mon; conference Tue to Thu",dx:14,dy:-4,hub:true,step:"5"}
+  };
+  var svg=document.getElementById('map');
+  function el(n,a){var e=document.createElementNS('http://www.w3.org/2000/svg',n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function poly(p,cls){return el('path',{d:'M'+p.map(function(q){var r=P(q[0],q[1]);return r[0].toFixed(1)+' '+r[1].toFixed(1);}).join('L')+'Z','class':cls});}
+  svg.appendChild(poly(mainland,'land'));svg.appendChild(poly(sicily,'land'));svg.appendChild(poly(sardinia,'land'));
+  function line(a,b,cls,label){
+    var pa=P(pts[a].ll[0],pts[a].ll[1]),pb=P(pts[b].ll[0],pts[b].ll[1]);
+    var g=el('g',{});
+    g.appendChild(el('path',{d:'M'+pa[0].toFixed(1)+' '+pa[1].toFixed(1)+'L'+pb[0].toFixed(1)+' '+pb[1].toFixed(1),'class':'rail '+(cls||'')}));
+    if(label){var t=el('text',{x:(pa[0]+pb[0])/2+(label.dx||0),y:(pa[1]+pb[1])/2+(label.dy||0),'class':'leg','text-anchor':label.anchor||'start'});t.textContent=label.t;g.appendChild(t);}
+    svg.appendChild(g);
+  }
+  line('FCO','Rome','ghost');
+  line('FCO','Orbetello','',{t:'2 h 30',dx:-10,dy:14,anchor:'end'});
+  line('Orbetello','Saturnia','cab');
+  line('Saturnia','Grosseto','cab');
+  line('Grosseto','Pisa','',{t:'1 h 45',dx:-10,dy:6,anchor:'end'});
+  line('Pisa','Florence','');
+  line('Florence','Verona','',{t:'1 h 30',dx:8,dy:0});
+  line('Verona','Venice','',{t:'1 h 10',dx:0,dy:-9,anchor:'middle'});
+  line('Venice','Rome','',{t:'3 h 45',dx:8,dy:0});
+  for(var k in pts){
+    var c=pts[k],p=P(c.ll[0],c.ll[1]),g=el('g',{});
+    if(c.stn){g.appendChild(el('circle',{cx:p[0],cy:p[1],r:4,'class':'stn'}));svg.appendChild(g);continue;}
+    g.appendChild(el('circle',{cx:p[0],cy:p[1],r:c.step?9:7,'class':'city'+(c.hub?' hub':'')+(c.fest?' fest':'')+(c.spa?' spa':'')}));
+    if(c.step){var st=el('text',{x:p[0],y:p[1]+4,'class':'step','text-anchor':'middle',style:(c.hub||c.fest||c.spa)?'':'fill:var(--sea)'});st.textContent=c.step;g.appendChild(st);}
+    var a=c.anchor||'start';
+    var t=el('text',{x:p[0]+c.dx,y:p[1]+c.dy,'class':'lbl','text-anchor':a});t.textContent=c.name;g.appendChild(t);
+    var s2=el('text',{x:p[0]+c.dx,y:p[1]+c.dy+14,'class':'sub','text-anchor':a});s2.textContent=c.sub;g.appendChild(s2);
+    svg.appendChild(g);
+  }
+})();
+</script>
+</body>
+</html>
